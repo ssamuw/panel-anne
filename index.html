@@ -932,10 +932,11 @@ const CONSEJOS = [
 
 /* ---------- Deporte ---------- */
 const TIPOS_SALIDA = {
-  suave:{n:'Rodaje suave',e:'🟢'}, intervalos:{n:'Caminar y correr',e:'🚶‍♀️'}, series:{n:'Series / cambios de ritmo',e:'⚡'},
-  larga:{n:'Tirada larga',e:'🛣️'}, carrera:{n:'Carrera / test',e:'🏅'}, caminar:{n:'Caminata',e:'👟'}, otro:{n:'Otro deporte',e:'🏋️‍♀️'}
+  caminar:{n:'Caminar',e:'🚶‍♀️'}, intervalos:{n:'Caminar y trotar',e:'👟'}, suave:{n:'Correr tranquila',e:'🏃‍♀️'},
+  larga:{n:'Salida larga',e:'🛣️'}, series:{n:'Correr más rápido',e:'⚡'}, carrera:{n:'Carrera popular',e:'🏅'}, otro:{n:'Otro deporte o clase',e:'🧘‍♀️'}
 };
-const RPE_TXT = ['','Muy, muy fácil','Muy fácil','Fácil','Cómodo, puedo charlar','Algo exigente','Exigente','Duro, frases cortas','Muy duro','Casi al máximo','Máximo esfuerzo'];
+const CARITAS = ['','😌','😌','😊','😊','🙂','😅','😅','😓','🥵','🥵'];
+const RPE_TXT = ['','Facilísimo','Muy fácil','Fácil','Cómoda, podía charlar','Me ha costado un poco','Me ha costado','Duro','Muy duro','Durísimo','No podía más'];
 
 /* Plan 0 → 5 km (8 semanas, 3 sesiones no consecutivas). Cada sesión: 5' caminando para calentar y 5' para terminar. */
 const PLAN_5K = [
@@ -950,27 +951,27 @@ const PLAN_5K = [
 ];
 /* Plan 5 → 10 km (8 semanas, 3 sesiones). Semana 4: descarga. */
 const PLAN_10K = [
-  {s:1, txt:'Rodaje suave 25 min · Rodaje 20 min + 4 rectas de 15 s · Larga 5 km', tot:'≈ 13 km'},
-  {s:2, txt:'Rodaje suave 30 min · 5 × 2 min algo rápido (2 min suave entre medias) · Larga 6 km', tot:'≈ 15 km'},
-  {s:3, txt:'Rodaje suave 30 min · 4 × 4 min a ritmo exigente (2 min suave) · Larga 7 km', tot:'≈ 17 km'},
-  {s:4, txt:'Semana de descarga: 25 min suave · 25 min suave con 4 rectas · Larga 5 km', tot:'≈ 13 km'},
-  {s:5, txt:'Rodaje suave 35 min · 3 × 6 min a ritmo exigente (2 min suave) · Larga 8 km', tot:'≈ 19 km'},
-  {s:6, txt:'Rodaje suave 35 min · 6 × 3 min a ritmo de 10 km (90 s suave) · Larga 9 km', tot:'≈ 20 km'},
-  {s:7, txt:'Rodaje suave 40 min · 2 × 12 min a ritmo exigente (3 min suave) · Larga 10 km', tot:'≈ 22 km'},
-  {s:8, txt:'Puesta a punto: 30 min suave · 20 min con 4 rectas · ¡10 km! 🏅', tot:'≈ 18 km'}
+  {s:1, txt:'Suave 25 min · Suave 20 min · Salida larga tranquila de 5 km', tot:'≈ 13 km'},
+  {s:2, txt:'Suave 30 min · 5 veces (2 min algo más rápido + 2 min suave) · Larga de 6 km', tot:'≈ 15 km'},
+  {s:3, txt:'Suave 30 min · 4 veces (4 min algo más rápido + 2 min suave) · Larga de 7 km', tot:'≈ 17 km'},
+  {s:4, txt:'Semana tranquila: suave 25 min · suave 25 min · larga de 5 km', tot:'≈ 13 km'},
+  {s:5, txt:'Suave 35 min · 3 veces (6 min algo más rápido + 2 min suave) · Larga de 8 km', tot:'≈ 19 km'},
+  {s:6, txt:'Suave 35 min · 6 veces (3 min algo más rápido + 90 s suave) · Larga de 9 km', tot:'≈ 20 km'},
+  {s:7, txt:'Suave 40 min · 2 veces (12 min algo más rápido + 3 min suave) · Larga de 10 km', tot:'≈ 22 km'},
+  {s:8, txt:'Suave 30 min · Suave 20 min · ¡Tus primeros 10 km! 🏅', tot:'≈ 18 km'}
 ];
 
 const CONSEJOS_DEPORTE = [
-  ['🔥','Calentar siempre','5–10 minutos caminando rápido o trotando muy suave y unos movimientos articulares (tobillos, cadera, rodillas) antes de empezar.'],
-  ['🗣️','La prueba del habla','En los rodajes suaves deberías poder mantener una conversación. Si solo te salen frases cortas, baja el ritmo: la base aeróbica se construye despacio.'],
-  ['📈','Progresar poco a poco','Como referencia, no subas más de un 10 % el volumen semanal, y cada 3–4 semanas haz una semana más suave para asimilar el trabajo.'],
-  ['😴','El descanso también entrena','Deja al menos un día entre sesiones de carrera al empezar, y duerme 7–9 horas: es cuando el cuerpo se adapta.'],
-  ['💪','Fuerza 2 días a la semana','Sentadillas, zancadas, puente de glúteo, elevaciones de talón y plancha, 20 minutos. Protegen las rodillas y mejoran la economía de carrera.'],
+  ['🔥','Calentar un poco','Antes de correr, 5 minutos caminando rápido y mover un poco tobillos, rodillas y cadera.'],
+  ['🗣️','Si puedes hablar, vas bien','Ve a un ritmo en el que puedas charlar. Si solo te salen frases cortas, baja un poco: se disfruta más y se aguanta mejor.'],
+  ['📈','Poco a poco','Sube muy poco a poco: un poquito más cada semana y, de vez en cuando, una semana más tranquila. Así no te lesionas y no te quemas.'],
+  ['😴','Descansar también cuenta','Al empezar, mejor dejar un día de descanso entre salidas. Y dormir bien (7–9 horas) ayuda más de lo que parece.'],
+  ['🏠','Un poco de fuerza en casa','Si te apetece, 15 minutos un par de veces por semana (sentadillas, puente de glúteo, plancha) ayudan a cuidar las rodillas y la espalda.'],
   ['👟','Zapatillas','Elige unas cómodas desde el primer momento, con las que no notes presión ni roces. Como orientación, renuévalas cada 600–800 km.'],
   ['💧','Hidratación','Bebe con normalidad a lo largo del día. En salidas de menos de una hora suele bastar con beber antes y después; si hace calor o pasas de una hora, lleva agua.'],
-  ['🍌','Antes de correr','Comida principal 2–3 horas antes, o algo ligero y rico en hidratos 30–60 minutos antes (plátano, tostada con miel, yogur). Evita mucha grasa y fibra justo antes.'],
-  ['🥛','Después de correr','En las 1–2 horas siguientes, hidratos + unos 20–25 g de proteína: por ejemplo, yogur con avena y fruta, un bocadillo integral de pavo o un vaso de leche con plátano.'],
-  ['🩸','Hierro','Las mujeres que corren tienen más riesgo de tener el hierro bajo. Legumbres, carne, pescado, huevos y verduras de hoja verde, con algo de vitamina C para absorberlo mejor. Si notas cansancio raro, coméntalo con tu médico.'],
+  ['🍌','Antes de correr','Si has comido fuerte, deja pasar 2–3 horas. Si tienes hambre justo antes, algo ligero: un plátano, una tostada o un yogur.'],
+  ['🥛','Después de correr','Tu comida normal, o algo sencillo como un yogur con fruta, un vaso de leche con plátano o un bocadillo pequeño.'],
+  ['🩸','Hierro','Legumbres, carne, pescado, huevos y verduras de hoja verde aportan hierro; con algo de fruta (naranja, kiwi) se aprovecha mejor. Si notas un cansancio raro, coméntalo con tu médico.'],
   ['🧊','Molestias','Una molestia que te hace cojear, cambia tu forma de correr o dura más de 3–4 días es señal de parar y consultar con un fisioterapeuta o médico.'],
   ['🌡️','Calor','Con calor, corre a primera hora o al atardecer, baja el ritmo y bebe más. Con frío, ropa por capas y calentamiento más largo.']
 ];
@@ -983,7 +984,7 @@ const CONSEJOS_DEPORTE = [
    Todo se guarda en el propio móvil (localStorage + IndexedDB
    para las fotos). No se envía nada a ningún servidor.
    ========================================================= */
-const VERSION = '1.0.1';
+const VERSION = '1.0.2';
 const CLAVE = 'ani.datos.v1';
 
 /* ---------- Utilidades ---------- */
@@ -1017,7 +1018,7 @@ function objetivosIniciales() {
     {id:'o2', n:'Beber agua', e:'💧', per:'dia', meta:8, u:'vasos', auto:''},
     {id:'o3', n:'Legumbres', e:'🫘', per:'semana', meta:4, u:'veces', auto:'legumbre'},
     {id:'o4', n:'Pescado', e:'🐟', per:'semana', meta:3, u:'veces', auto:'pescado'},
-    {id:'o5', n:'Salir a correr', e:'🏃‍♀️', per:'semana', meta:3, u:'salidas', auto:'correr'}
+    {id:'o5', n:'Moverme (caminar, correr…)', e:'🏃‍♀️', per:'semana', meta:3, u:'veces', auto:'correr'}
   ];
 }
 function estadoInicial() {
@@ -1272,7 +1273,7 @@ function cuentaSemana(lunes, hasta, desde) {
 }
 
 /* ---------- Deporte: cálculos ---------- */
-const CORRER = ['suave','intervalos','series','larga','carrera'];
+const CORRER = ['suave','intervalos','series','larga','carrera','caminar'];
 const segs = s => (+s.h || 0) * 3600 + (+s.m || 0) * 60 + (+s.s || 0);
 const fmtT = t => { t = Math.round(t); const h = Math.floor(t / 3600), m = Math.floor(t % 3600 / 60), s = t % 60; return h ? `${h} h ${pad(m)} min` : `${m}:${pad(s)} min`; };
 const ritmo = (t, km) => { if (!km || !t) return '—'; const p = t / km; return `${Math.floor(p / 60)}:${pad(Math.round(p % 60) % 60)}`; };
@@ -1296,7 +1297,7 @@ function progresoObj(o, fecha = hoy()) {
   const l = lunesDe(fecha);
   let v = 0;
   for (let i = 0; i < 7; i++) v += reg[sumaDias(l, i)] || 0;
-  if (o.auto === 'correr') v += salidasEntre(l, fecha).filter(s => s.tipo !== 'otro').length;
+  if (o.auto === 'correr') v += salidasEntre(l, fecha).length;
   else if (o.auto) { const c = cuentaSemana(l, fecha); v += o.auto === 'pescado' ? c.pescado : o.auto === 'legumbre' ? c.legumbre : o.auto === 'verdura' ? c.verdura : 0; }
   return {v, meta:o.meta};
 }
@@ -1466,7 +1467,7 @@ const FAB = {
   despensa:['<b>+</b> Añadir', () => hojaProducto()],
   listas:['<b>+</b> Añadir', () => { const i = $('#compraIn'); i ? i.focus() : null; }],
   comidas:['<b>+</b> Receta', () => hojaRecetaPropia()],
-  deporte:['<b>+</b> Salida', () => hojaSalida()]
+  deporte:['<b>+</b> Apuntar', () => hojaSalida()]
 };
 async function actualizaInsignia(n) {
   try { if (navigator.setAppBadge && 'Notification' in window && Notification.permission === 'granted') n ? navigator.setAppBadge(n) : navigator.clearAppBadge(); } catch (e) {}
@@ -1551,8 +1552,8 @@ function vHoy() {
   const ult = [...S.deporte.salidas].sort((a, b) => b.f.localeCompare(a.f))[0];
   const pd = planDep();
   h += `<div class="card"><h2>🏃‍♀️ Deporte <button class="mas" data-a="irDeporte">Abrir</button></h2>
-    <div class="grid2" style="margin-top:10px"><div class="stat"><div class="v">${num(kmSemana(lunesDe()))} km</div><div class="l">esta semana</div></div><div class="stat"><div class="v">${ult ? (difDias(hoy(), ult.f) === 0 ? 'Hoy' : difDias(hoy(), ult.f) + ' d') : '—'}</div><div class="l">desde tu última salida</div></div></div>
-    ${pd && !pd.fin ? `<p class="lead" style="margin-top:10px"><b>Próxima sesión</b> (semana ${pd.sem}, sesión ${pd.ses}): ${esc(pd.w.txt)}</p>` : ''}</div>`;
+    <div class="grid2" style="margin-top:10px"><div class="stat"><div class="v">${salidasEntre(lunesDe(), hoy()).length}</div><div class="l">veces esta semana</div></div><div class="stat"><div class="v">${ult ? (difDias(hoy(), ult.f) === 0 ? 'Hoy' : difDias(hoy(), ult.f) + ' d') : '—'}</div><div class="l">desde la última vez</div></div></div>
+    ${pd && !pd.fin ? `<p class="lead" style="margin-top:10px"><b>Lo siguiente del plan</b> (semana ${pd.sem}, día ${pd.ses}): ${esc(pd.w.txt)}</p>` : ''}</div>`;
 
   // Consejo del día
   const idx = Math.floor(deISO(hoy()) / 864e5) % CONSEJOS.length;
@@ -1794,7 +1795,7 @@ function vSemana() {
   const dL = deISO(L), dF = deISO(fin);
   const rango = dL.getMonth() === dF.getMonth() ? `${dL.getDate()}–${dF.getDate()} ${MESES[dF.getMonth()]}` : `${fCorta(L)} – ${fCorta(fin)}`;
   let h = `<div class="fila" style="margin-bottom:12px"><button class="icobtn" data-a="semMov" data-n="-7" aria-label="Semana anterior">‹</button><div class="esp" style="text-align:center"><b>${rango}</b>${L === lunesDe() ? '<div class="peq mu">Esta semana</div>' : `<div><button class="peq" style="color:var(--p);font-weight:700" data-a="semHoy">Volver a esta semana</button></div>`}</div><button class="icobtn" data-a="semMov" data-n="7" aria-label="Semana siguiente">›</button></div>`;
-  h += `<div class="card"><h2>⚖️ Equilibrio de la semana</h2><p class="lead">Referencias de la AESAN (2022) para comidas y cenas. Se calcula con lo que planificas.${L === lunesDe() && hoy() !== L ? ' Como la semana ya ha empezado, «Completar» reparte lo que toca en los días que quedan.' : ''}</p><div style="margin-top:10px">${EQUILIBRIO.map(q => {
+  h += `<div class="card"><h2>⚖️ Equilibrio de la semana</h2><p class="lead">Para comer variado sin pensarlo mucho (según las recomendaciones de la AESAN). Se calcula con lo que pones en el menú.${L === lunesDe() && hoy() !== L ? ' Como la semana ya ha empezado, «Completar» reparte lo que toca en los días que quedan.' : ''}</p><div style="margin-top:10px">${EQUILIBRIO.map(q => {
     const v = c[q.k];
     let pct, cls = '';
     if (q.min) { pct = Math.min(100, v / q.min * 100); if (v >= q.min) cls = 'ok'; }
@@ -1993,63 +1994,67 @@ function claveDeLinea(t) {
    VISTA: DEPORTE
    ========================================================= */
 function vDeporte() {
-  const segs_ = [['resumen','Resumen'],['salidas','Salidas'],['plan','Plan'],['comer','Comer']];
+  const segs_ = [['resumen','Resumen'],['salidas','Historial'],['plan','Plan'],['comer','Comer']];
   const h = `<div class="seg">${segs_.map(([k, t]) => `<button data-a="dseg" data-s="${k}" class="${UI.dseg === k ? 'on' : ''}">${t}</button>`).join('')}</div>`;
   return h + ({resumen:vDepResumen, salidas:vDepSalidas, plan:vDepPlan, comer:vDepComer}[UI.dseg])();
 }
 function consejosEntrenador() {
   const out = [];
-  const sal = S.deporte.salidas.filter(s => CORRER.includes(s.tipo)).sort((a, b) => b.f.localeCompare(a.f));
+  const sal = S.deporte.salidas.filter(s => s.tipo !== 'otro').sort((a, b) => b.f.localeCompare(a.f));
+  const todas = [...S.deporte.salidas].sort((a, b) => b.f.localeCompare(a.f));
   const L = lunesDe();
   const act = kmSemana(L), ant = kmSemana(sumaDias(L, -7)), ant2 = kmSemana(sumaDias(L, -14));
+  const vecesSem = salidasEntre(L, hoy()).length;
   const pd = planDep();
-  if (!sal.length) {
-    out.push(['👋','Primer paso','Si estás empezando o retomando, te propongo el plan 0 → 5 km de la pestaña «Plan»: 3 días por semana, en días no seguidos, alternando trote y caminata. Lo importante las primeras semanas es la constancia, no la velocidad.','bien']);
+  if (!todas.length) {
+    out.push(['👋','Para empezar','No hace falta correr mucho ni rápido: lo importante es coger el hábito. Con 2 o 3 veces por semana basta, aunque sea caminar a buen paso. Si un día te apetece empezar a correr, en «Plan» tienes uno muy suave que alterna caminar y trotar.','bien']);
     return out;
   }
-  const ult = sal[0], desde = difDias(hoy(), ult.f);
-  if (ult.mol) out.push(['🩹','Ojo con esa molestia',`En tu última salida apuntaste una molestia${ult.zona ? ' (' + esc(ult.zona) + ')' : ''}. Si te hace cojear, cambia tu forma de correr o dura más de 3–4 días, para y consulta con un fisioterapeuta o médico. Mientras, mejor caminar o hacer bici suave que forzar.`,'alerta']);
-  const ayer = sal.find(s => s.f === sumaDias(hoy(), -1)), hoyS = sal.find(s => s.f === hoy());
-  if ((hoyS && hoyS.rpe >= 7) || (ayer && ayer.rpe >= 8 && !hoyS)) out.push(['😴','Toca recuperar',`${hoyS ? 'Hoy ya has hecho' : 'Ayer hiciste'} una sesión exigente (esfuerzo ${hoyS ? hoyS.rpe : ayer.rpe}/10). Lo ideal es que la siguiente sea descanso o un rodaje muy suave: es durante el descanso cuando el cuerpo se adapta.`,'aviso']);
-  const duras = sal.filter(s => difDias(hoy(), s.f) <= 7 && s.rpe >= 7).length;
+  const ult = todas[0], desde = difDias(hoy(), ult.f);
+  if (ult.mol) out.push(['🩹','Ojo con esa molestia',`La última vez apuntaste una molestia${ult.zona ? ' (' + esc(ult.zona) + ')' : ''}. Si te hace cojear o no se va en 3–4 días, mejor parar y que lo vea un médico o un fisio. Mientras, mejor caminar que forzar.`,'alerta']);
+  const ayer = todas.find(s => s.f === sumaDias(hoy(), -1)), hoyS = todas.find(s => s.f === hoy());
+  if ((hoyS && hoyS.rpe >= 7) || (ayer && ayer.rpe >= 8 && !hoyS)) out.push(['😴','Hoy, tranquila',`${hoyS ? 'Hoy' : 'Ayer'} te costó bastante (${hoyS ? hoyS.rpe : ayer.rpe}/10). Lo siguiente mejor que sea descansar o un paseo tranquilo: descansar también cuenta.`,'aviso']);
   const ult5 = sal.slice(0, 5);
-  const media = ult5.reduce((a, s) => a + (+s.rpe || 5), 0) / ult5.length;
-  if (ult5.length >= 3 && media >= 6.5) out.push(['🐢','Más suave, más lejos',`Tu esfuerzo medio en las últimas salidas es ${num(media)}/10. En principiantes, la mayoría de las salidas (más o menos 8 de cada 10) deberían ser cómodas, de poder ir hablando. Corre más despacio de lo que crees: mejorarás antes y con menos riesgo de lesión.`,'aviso']);
-  else if (duras >= 3) out.push(['⚖️','Muchas sesiones duras',`Llevas ${duras} salidas exigentes en 7 días. Deja como máximo 1–2 sesiones intensas por semana y el resto, suaves.`,'aviso']);
+  const media = ult5.length ? ult5.reduce((a, s) => a + (+s.rpe || 5), 0) / ult5.length : 0;
+  const duras = todas.filter(s => difDias(hoy(), s.f) <= 7 && s.rpe >= 7).length;
+  if (ult5.length >= 3 && media >= 6.5) out.push(['🐢','Con calma',`Últimamente las salidas te están costando bastante (${num(media)}/10 de media). Prueba a ir más despacio, a un ritmo en el que puedas hablar: se disfruta más, se aguanta mejor y así es como se mejora.`,'aviso']);
+  else if (duras >= 3) out.push(['⚖️','Mucha caña esta semana',`Llevas ${duras} salidas que te han costado mucho en 7 días. Mejor que la mayoría sean tranquilas.`,'aviso']);
   const base = Math.max(ant, (ant + ant2) / 2);
-  if (base > 0 && act > base * 1.1 + 0.5) out.push(['📈','Cuidado con el salto',`Esta semana llevas ${num(act)} km y lo habitual en las últimas semanas son unos ${num(base)} km (+${Math.round((act / base - 1) * 100)} %). Como referencia prudente, intenta no subir más de un 10 % por semana.`,'aviso']);
-  if (desde >= 10) out.push(['🔄','Retomar con calma',`Hace ${desde} días de tu última salida. Haz la próxima algo más corta y suave de lo habitual (más o menos un 70 %) y vuelve a subir poco a poco.`,'aviso']);
-  else if (desde >= 3 && !out.length) out.push(['👟','Hoy es buen día',`Hace ${desde} días de tu última salida. ${pd && !pd.fin ? 'Te toca: ' + pd.w.txt + '.' : 'Una salida suave de 25–35 minutos te vendrá muy bien.'}`,'bien']);
-  if (ant > 0 && ant2 > 0 && ant > ant2 * 0.9 && ant <= ant2 * 1.12 && act <= ant * 1.1 && !out.some(o => o[3] !== 'bien')) out.push(['✅','Progresión ideal','Estás subiendo de forma gradual y constante. Así es como se mejora sin lesionarse: sigue así y cada 3–4 semanas haz una semana algo más suave.','bien']);
-  const semanasSeguidas = [0, 1, 2, 3].filter(i => kmSemana(sumaDias(L, -7 * (i + 1))) > 0).length;
-  if (semanasSeguidas >= 3 && ant >= ant2 && kmSemana(sumaDias(L, -21)) <= ant2 && ant > 0 && !out.some(o => o[1].includes('salto'))) out.push(['🧘','Semana de descarga','Llevas 3 semanas subiendo. Una semana con un 20–30 % menos de volumen te ayudará a asimilar el trabajo y llegar más fresca.','bien']);
+  if (base > 0 && act > base * 1.1 + 0.5) out.push(['📈','Poco a poco',`Esta semana llevas ${num(act)} km y lo normal en ti son unos ${num(base)} km. ¡Qué bien que tengas ganas! Pero mejor subir poco a poco, así no te lesionas.`,'aviso']);
+  if (desde >= 10) out.push(['🔄','Sin agobios',`Hace ${desde} días que no sales. No pasa nada: la próxima vez, algo más corto y suave de lo normal, y a coger el ritmo otra vez.`,'aviso']);
+  else if (desde >= 3 && !out.length) out.push(['👟','Hoy es buen día',`Hace ${desde} días de la última vez. ${pd && !pd.fin ? 'Te toca: ' + pd.w.txt + '.' : 'Un paseo a buen paso o un trote suave de 20–30 minutos te va a sentar genial.'}`,'bien']);
+  if (vecesSem >= 2 && !out.some(o => o[3] !== 'bien')) out.push(['✅','¡Vas genial!',`Ya llevas ${vecesSem} veces esta semana. Lo que cuenta es la constancia, no la velocidad.`,'bien']);
+  const semanasSeguidas = [1, 2, 3, 4].filter(i => salidasEntre(sumaDias(L, -7 * i), sumaDias(L, -7 * i + 6)).length > 0).length;
+  if (semanasSeguidas >= 4) out.push(['🔥','Ya es rutina','Llevas un mes sin fallar ninguna semana. ¡Eso ya es un hábito!','bien']);
   const best = mejorRitmo();
-  if (best && best.f === ult.f && best.id === ult.id && sal.length > 2) out.push(['🏅','¡Mejor ritmo!',`Tu última salida es tu mejor ritmo en distancias de 3 km o más: ${ritmo(segs(best), best.km)} min/km. Enhorabuena.`,'bien']);
-  if (!out.length) out.push(['👍','Todo en orden','Tu carga de entrenamiento es razonable. Recuerda: constancia, rodajes cómodos y descanso.','bien']);
+  if (best && best.id === ult.id && sal.filter(s => CORRER.includes(s.tipo)).length > 2) out.push(['🏅','¡Tu mejor ritmo!',`La última salida ha sido la más rápida en 3 km o más: ${ritmo(segs(best), best.km)} min/km. ¡Enhorabuena!`,'bien']);
+  if (!out.length) out.push(['👍','Todo bien','Vas bien. Lo importante es ser constante, ir cómoda y descansar.','bien']);
   return out;
 }
 function mejorRitmo() {
-  const l = S.deporte.salidas.filter(s => CORRER.includes(s.tipo) && +s.km >= 3 && segs(s) > 0);
+  const l = S.deporte.salidas.filter(s => ['suave','intervalos','series','larga','carrera'].includes(s.tipo) && +s.km >= 3 && segs(s) > 0);
   if (!l.length) return null;
   return l.sort((a, b) => segs(a) / a.km - segs(b) / b.km)[0];
+}
+function vasosAgua() {
+  const kg = +S.deporte.perfil.peso;
+  if (!kg) return null;
+  return [Math.round(kg * 0.03 / 0.25), Math.round(kg * 0.035 / 0.25)];
 }
 function vDepResumen() {
   const L = lunesDe();
   const sem = salidasEntre(L, sumaDias(L, 6));
   const tSem = sem.reduce((a, s) => a + segs(s), 0);
-  const P = S.deporte.perfil;
-  const semanas = []; for (let i = 7; i >= 0; i--) { const l = sumaDias(L, -7 * i); semanas.push([l, kmSemana(l)]); }
-  const max = Math.max(5, ...semanas.map(s => s[1]));
-  let h = `<div class="grid3" style="margin-bottom:14px"><div class="stat card" style="margin:0"><div class="v">${num(kmSemana(L))}</div><div class="l">km esta semana</div></div><div class="stat card" style="margin:0"><div class="v">${sem.length}</div><div class="l">${plural(sem.length, 'salida', 'salidas')}</div></div><div class="stat card" style="margin:0"><div class="v">${tSem ? Math.round(tSem / 60) : 0}</div><div class="l">minutos</div></div></div>`;
-  h += `<div class="card"><h2>🧑‍🏫 Tu entrenador te dice</h2><div style="margin-top:10px">${consejosEntrenador().map(c => `<div class="consejo ${c[3]}"><span class="e">${c[0]}</span><div><b>${c[1]}</b><p>${c[2]}</p></div></div>`).join('')}</div></div>`;
-  h += `<div class="card"><h2>📊 Kilómetros por semana</h2><div class="graf">${semanas.map(([l, km], i) => `<div class="c ${i === 7 ? 'act' : ''}"><em>${km ? num(km) : ''}</em><i style="height:${Math.max(3, km / max * 90)}px"></i><small>${deISO(l).getDate()}/${deISO(l).getMonth() + 1}</small></div>`).join('')}</div></div>`;
-  const imc = P.peso && P.altura ? P.peso / ((P.altura / 100) ** 2) : null;
-  h += `<div class="card"><h2>👤 Tu perfil <button class="mas" data-a="perfilDep">Editar</button></h2>${P.peso && P.altura ? `<div class="grid3" style="margin-top:10px"><div class="stat"><div class="v">${P.edad || '—'}</div><div class="l">años</div></div><div class="stat"><div class="v">${P.altura}</div><div class="l">cm</div></div><div class="stat"><div class="v">${num(+P.peso)}</div><div class="l">kg</div></div></div><p class="nota">IMC ${num(imc)} (orientativo, OMS). En personas que hacen deporte el IMC dice poco: importa más cómo te sientes, cómo rindes y cómo descansas.</p>` : '<p class="lead">Añade tu edad, altura y peso para ver recomendaciones de hidratación y alimentación ajustadas a ti.</p><button class="btn sec bloque" data-a="perfilDep" style="margin-top:10px">Completar perfil</button>'}</div>`;
-  const pr = mejorRitmo();
-  const tot = S.deporte.salidas.filter(s => CORRER.includes(s.tipo));
+  const semanas = []; for (let i = 7; i >= 0; i--) { const l = sumaDias(L, -7 * i); semanas.push([l, salidasEntre(l, sumaDias(l, 6)).length]); }
+  const max = Math.max(3, ...semanas.map(s => s[1]));
+  let h = `<div class="grid3" style="margin-bottom:14px"><div class="stat card" style="margin:0"><div class="v">${sem.length}</div><div class="l">${plural(sem.length, 'vez', 'veces')} esta semana</div></div><div class="stat card" style="margin:0"><div class="v">${tSem ? Math.round(tSem / 60) : 0}</div><div class="l">minutos</div></div><div class="stat card" style="margin:0"><div class="v">${num(kmSemana(L))}</div><div class="l">km</div></div></div>`;
+  h += `<div class="card"><h2>💬 Consejos para ti</h2><div style="margin-top:10px">${consejosEntrenador().map(c => `<div class="consejo ${c[3]}"><span class="e">${c[0]}</span><div><b>${c[1]}</b><p>${c[2]}</p></div></div>`).join('')}</div></div>`;
+  h += `<div class="card"><h2>📊 Veces por semana</h2><p class="lead">Cada barra es una semana. La idea es que no se quede ninguna vacía.</p><div class="graf">${semanas.map(([l, n], i) => `<div class="c ${i === 7 ? 'act' : ''}"><em>${n || ''}</em><i style="height:${Math.max(3, n / max * 90)}px"></i><small>${deISO(l).getDate()}/${deISO(l).getMonth() + 1}</small></div>`).join('')}</div></div>`;
+  const tot = S.deporte.salidas.filter(s => +s.km > 0);
   if (tot.length) {
+    const pr = mejorRitmo();
     const larga = [...tot].sort((a, b) => b.km - a.km)[0];
-    h += `<div class="card"><h2>🏅 Tus marcas</h2><div class="grid3" style="margin-top:10px"><div class="stat"><div class="v">${num(tot.reduce((a, s) => a + (+s.km || 0), 0))}</div><div class="l">km en total</div></div><div class="stat"><div class="v">${num(+larga.km)}</div><div class="l">km, la más larga</div></div><div class="stat"><div class="v">${pr ? ritmo(segs(pr), pr.km) : '—'}</div><div class="l">mejor ritmo (≥3 km)</div></div></div></div>`;
+    h += `<div class="card"><h2>🏅 Tus logros</h2><div class="grid3" style="margin-top:10px"><div class="stat"><div class="v">${S.deporte.salidas.length}</div><div class="l">veces en total</div></div><div class="stat"><div class="v">${num(tot.reduce((a, s) => a + (+s.km || 0), 0))}</div><div class="l">km en total</div></div><div class="stat"><div class="v">${num(+larga.km)}</div><div class="l">km, la más larga</div></div></div>${pr ? `<p class="nota">Tu mejor ritmo corriendo (3 km o más): ${ritmo(segs(pr), pr.km)} min/km.</p>` : ''}</div>`;
   }
   const idx = Math.floor(deISO(hoy()) / 864e5) % CONSEJOS_DEPORTE.length;
   const c = CONSEJOS_DEPORTE[idx];
@@ -2058,86 +2063,80 @@ function vDepResumen() {
 }
 function vDepSalidas() {
   const l = [...S.deporte.salidas].sort((a, b) => b.f.localeCompare(a.f));
-  if (!l.length) return `<div class="vacio-g"><div class="e">👟</div><b>Aún no has registrado salidas</b>Pulsa «Salida» después de entrenar: distancia, tiempo y cómo te has sentido. Con eso te iré dando consejos.</div>`;
+  if (!l.length) return `<div class="vacio-g"><div class="e">👟</div><b>Aún no has apuntado nada</b>Cuando salgas a caminar, a correr o hagas algo de deporte, pulsa «Apuntar». Con lo que apuntes te iré dando ánimos y consejos.</div>`;
   let h = '', mes = '';
   l.forEach(s => {
     const m = s.f.slice(0, 7);
     if (m !== mes) { if (mes) h += '</div>'; mes = m; const d = deISO(s.f); h += `<div class="sec-t">${cap(MESES[d.getMonth()])} ${d.getFullYear()}</div><div class="lista">`; }
     const t = segs(s), ti = TIPOS_SALIDA[s.tipo] || TIPOS_SALIDA.otro;
-    h += `<div class="item" data-a="editaSalida" data-id="${s.id}"><div class="ico">${ti.e}</div><div class="tx"><div class="t1">${s.km ? num(+s.km, 2) + ' km' : ti.n} ${t ? `<span class="mu" style="font-weight:500">· ${fmtT(t)}</span>` : ''}</div><div class="t2">${cap(DIAS[deISO(s.f).getDay()])} ${fCorta(s.f)} · ${ti.n}${s.km && t ? ` · ${ritmo(t, s.km)} min/km` : ''}${s.mol ? ' · 🩹' : ''}</div></div><span class="sem ${s.rpe >= 8 ? 's-hoy' : s.rpe >= 6 ? 's-pronto' : 's-ok'}">${s.rpe || '–'}/10</span></div>`;
+    h += `<div class="item" data-a="editaSalida" data-id="${s.id}"><div class="ico">${ti.e}</div><div class="tx"><div class="t1">${esc(ti.n)}${s.km ? ` <span class="mu" style="font-weight:500">· ${num(+s.km, 2)} km</span>` : ''}</div><div class="t2">${cap(DIAS[deISO(s.f).getDay()])} ${fCorta(s.f)}${t ? ' · ' + fmtT(t) : ''}${s.mol ? ' · 🩹' : ''}</div></div><span class="sem ${s.rpe >= 8 ? 's-hoy' : s.rpe >= 6 ? 's-pronto' : 's-ok'}">${CARITAS[s.rpe] || ''}</span></div>`;
   });
   return h + '</div>';
 }
 function vDepPlan() {
   const P = S.deporte.plan;
   const pd = planDep();
-  let h = `<div class="card"><h2>🗓️ Elige tu plan</h2><p class="lead">3 sesiones por semana, en días no seguidos. Si una semana no te sale cómoda, repítela: es lo normal.</p>
-    <div class="seg" style="margin-top:12px"><button data-a="tipoPlan" data-t="5k" class="${P.tipo === '5k' ? 'on' : ''}">0 → 5 km</button><button data-a="tipoPlan" data-t="10k" class="${P.tipo === '10k' ? 'on' : ''}">5 → 10 km</button><button data-a="tipoPlan" data-t="" class="${!P.tipo ? 'on' : ''}">Ninguno</button></div></div>`;
-  if (!pd) return h + `<div class="card"><h2>¿Cuál elijo?</h2><p class="lead"><b>0 → 5 km</b> si ahora mismo no puedes correr 30 minutos seguidos. Alterna trote y caminata durante 8 semanas.<br><br><b>5 → 10 km</b> si ya corres 30 minutos seguidos con comodidad.</p></div>`;
-  h += `<div class="card"><h2>${P.tipo === '5k' ? '🌱 De 0 a 5 km' : '🚀 De 5 a 10 km'}</h2><p class="lead">${P.tipo === '5k' ? 'Cada sesión: 5 minutos caminando rápido para calentar y 5 para terminar, más unos estiramientos suaves.' : 'Los rodajes «suaves» son a ritmo de poder hablar. «Exigente» es un esfuerzo de 7/10. Calienta 10 minutos antes de las series.'}</p>
-    ${pd.fin ? '<div class="consejo bien" style="margin-top:10px"><span class="e">🎉</span><div><b>¡Plan completado!</b><p>Enhorabuena. Puedes pasar al siguiente plan o mantener 3 salidas cómodas por semana.</p></div></div>' : ''}
+  let h = `<div class="card"><h2>🗓️ ¿Quieres seguir un plan?</h2><p class="lead">Es opcional. 3 días por semana, sin días seguidos. Si una semana se te hace dura, repítela: es lo normal.</p>
+    <div class="seg" style="margin-top:12px"><button data-a="tipoPlan" data-t="5k" class="${P.tipo === '5k' ? 'on' : ''}">Empezar a correr</button><button data-a="tipoPlan" data-t="10k" class="${P.tipo === '10k' ? 'on' : ''}">Llegar a 10 km</button><button data-a="tipoPlan" data-t="" class="${!P.tipo ? 'on' : ''}">Ninguno</button></div></div>`;
+  if (!pd) return h + `<div class="card"><h2>¿Cuál elijo?</h2><p class="lead"><b>Empezar a correr</b>: si ahora mismo no corres o te cuesta correr seguido. Empieza alternando 1 minuto trotando y un poco caminando, y en 8 semanas llegas a 30 minutos seguidos (unos 5 km).<br><br><b>Llegar a 10 km</b>: si ya corres media hora seguida sin problema.<br><br>Y si prefieres no seguir ningún plan, perfecto: apunta lo que hagas y ya está.</p></div>`;
+  h += `<div class="card"><h2>${P.tipo === '5k' ? '🌱 Empezar a correr' : '🚀 Llegar a 10 km'}</h2><p class="lead">${P.tipo === '5k' ? 'Antes de cada sesión, 5 minutos caminando rápido; al acabar, otros 5 caminando y unos estiramientos suaves.' : '«Suave» es ir a un ritmo en el que puedas hablar. «Algo más rápido» es que te cueste un poco, pero sin ahogarte. Antes, calienta 10 minutos caminando o trotando muy suave.'}</p>
+    ${pd.fin ? '<div class="consejo bien" style="margin-top:10px"><span class="e">🎉</span><div><b>¡Plan terminado!</b><p>Enhorabuena. Ahora lo importante es mantener la rutina: 2 o 3 salidas tranquilas por semana.</p></div></div>' : ''}
     <div style="margin-top:8px">${pd.tabla.map(w => {
       const act = !pd.fin && w.s === pd.sem;
-      return `<div class="semana-plan ${act ? 'act' : ''}"><div class="sn">${w.s}</div><div class="esp"><div style="font-weight:${act ? 700 : 500}">${esc(w.txt)}</div><div class="peq mu">${w.tot}</div><div>${[1, 2, 3].map(i => `<button class="ses ${P.hechas[`${w.s}-${i}`] ? 'on' : ''}" data-a="sesPlan" data-k="${w.s}-${i}">${P.hechas[`${w.s}-${i}`] ? '✓' : '○'} Sesión ${i}</button>`).join('')}</div></div></div>`;
+      return `<div class="semana-plan ${act ? 'act' : ''}"><div class="sn">${w.s}</div><div class="esp"><div style="font-weight:${act ? 700 : 500}">${esc(w.txt)}</div><div class="peq mu">${w.tot}</div><div>${[1, 2, 3].map(i => `<button class="ses ${P.hechas[`${w.s}-${i}`] ? 'on' : ''}" data-a="sesPlan" data-k="${w.s}-${i}">${P.hechas[`${w.s}-${i}`] ? '✓' : '○'} Día ${i}</button>`).join('')}</div></div></div>`;
     }).join('')}</div></div>`;
-  h += `<details class="plegable"><summary>💪 Fuerza para corredoras (2 días/semana)</summary><div class="cuerpo"><p class="mu peq" style="margin-top:0">20 minutos, en días sin carrera o después de un rodaje suave. 2–3 vueltas, descansando 1 minuto entre ejercicios.</p><table class="t"><tr><th>Ejercicio</th><th>Repeticiones</th></tr><tr><td>Sentadilla</td><td>12–15</td></tr><tr><td>Zancada atrás (cada pierna)</td><td>8–10</td></tr><tr><td>Puente de glúteo</td><td>15</td></tr><tr><td>Elevación de talones</td><td>15–20</td></tr><tr><td>Plancha frontal</td><td>20–40 s</td></tr><tr><td>Plancha lateral (cada lado)</td><td>15–30 s</td></tr></table></div></details>`;
+  h += `<details class="plegable"><summary>🏠 Ejercicios sencillos en casa (opcional)</summary><div class="cuerpo"><p class="mu peq" style="margin-top:0">15–20 minutos, cuando te apetezca (por ejemplo, 2 veces por semana). Ayudan a cuidar rodillas y espalda. Haz 2 vueltas, descansando un poco entre ejercicios.</p><table class="t"><tr><th>Ejercicio</th><th>Cuántas</th></tr><tr><td>Sentadilla (como sentarte en una silla)</td><td>10–15</td></tr><tr><td>Puente de glúteo (tumbada, subir la cadera)</td><td>15</td></tr><tr><td>Ponerte de puntillas</td><td>15–20</td></tr><tr><td>Plancha (apoyada en antebrazos)</td><td>20–30 s</td></tr></table></div></details>`;
   return h;
 }
 function vDepComer() {
-  const P = S.deporte.perfil; const kg = +P.peso;
-  let h = '';
-  if (kg) {
-    h += `<div class="card"><h2>🧮 Tus referencias diarias</h2><p class="lead">Orientativas para una persona sana que entrena 3–4 días por semana, unos 30–60 minutos.</p>
-      <table class="t" style="margin-top:10px"><tr><th>Qué</th><th>Cuánto</th></tr>
-      <tr><td>💧 Agua (base)</td><td><b>${num(kg * 0.03)}–${num(kg * 0.035)} L/día</b><div class="peq mu">+ 0,4–0,8 L por hora de carrera, según el calor</div></td></tr>
-      <tr><td>🥚 Proteína</td><td><b>${Math.round(kg * 1.2)}–${Math.round(kg * 1.6)} g/día</b><div class="peq mu">1,2–1,6 g por kg, repartida en 3–4 tomas de 20–30 g</div></td></tr>
-      <tr><td>🍚 Hidratos</td><td><b>${Math.round(kg * 3)}–${Math.round(kg * 5)} g/día</b><div class="peq mu">3–5 g por kg los días de entrenamiento; algo menos los de descanso</div></td></tr></table>
-      <p class="nota">Son referencias generales de nutrición deportiva, no una dieta personalizada. Si tienes alguna condición médica, sigues una dieta especial o quieres afinar más, consulta con un dietista-nutricionista.</p></div>`;
-  } else h += `<div class="card"><h2>🧮 Tus referencias diarias</h2><p class="lead">Añade tu peso en el perfil para calcular tus necesidades orientativas de agua, proteína e hidratos.</p><button class="btn sec bloque" data-a="perfilDep" style="margin-top:10px">Completar perfil</button></div>`;
-  h += `<div class="card"><h2>⏰ Cuándo y qué comer</h2>
-    <div class="consejo" style="margin-top:10px"><span class="e">⏳</span><div><b>2–3 horas antes</b><p>Comida normal y fácil de digerir: arroz o pasta con pollo y verdura, tostadas con huevo… Sin mucha grasa ni mucha fibra.</p></div></div>
-    <div class="consejo"><span class="e">🍌</span><div><b>30–60 minutos antes</b><p>Solo si tienes hambre: un plátano, una tostada con miel o un yogur. En salidas suaves de menos de una hora no hace falta comer nada.</p></div></div>
-    <div class="consejo"><span class="e">🏃‍♀️</span><div><b>Durante</b><p>Menos de 60 minutos: agua si hace calor. Más de 75–90 minutos: agua y algo de hidrato (dátiles, gominola, gel).</p></div></div>
-    <div class="consejo"><span class="e">🥛</span><div><b>En las 1–2 horas siguientes</b><p>Hidratos + 20–25 g de proteína: yogur griego con avena y fruta, vaso de leche con plátano, bocadillo integral de pavo o tortilla, o tu comida normal si toca.</p></div></div></div>`;
-  h += `<div class="card"><h2>🍽️ Un día tipo para una corredora</h2><table class="t" style="margin-top:8px">
-    <tr><td><b>Desayuno</b></td><td>Tostada integral con tomate, aceite y huevo + fruta + café con leche</td></tr>
-    <tr><td><b>Media mañana</b></td><td>Yogur natural con un puñado de nueces</td></tr>
-    <tr><td><b>Comida</b></td><td>Lentejas con verduras + ensalada + naranja de postre (vitamina C para absorber el hierro)</td></tr>
-    <tr><td><b>Merienda / pre-entreno</b></td><td>Plátano o tostada con miel</td></tr>
-    <tr><td><b>Cena / post-entreno</b></td><td>Salmón al horno con patata y brócoli + yogur</td></tr></table></div>`;
-  h += CONSEJOS_DEPORTE.filter(c => ['💧','🩸','😴','👟'].includes(c[0])).map(c => `<div class="consejo"><span class="e">${c[0]}</span><div><b>${c[1]}</b><p>${c[2]}</p></div></div>`).join('');
-  h += `<p class="nota">Consejos generales basados en las recomendaciones habituales de nutrición deportiva (ACSM, ISSN) y de la AESAN. No sustituyen la valoración de un profesional sanitario.</p>`;
+  const v = vasosAgua();
+  let h = `<div class="card"><h2>💧 Agua</h2><p class="lead">${v ? `Para ti, unos <b>${v[0]}–${v[1]} vasos al día</b> (de 250 ml)` : 'Unos <b>8 vasos al día</b> (de 250 ml)'}, y algo más los días que sales o hace calor. Truco: lleva siempre una botella contigo.</p>${v ? '' : '<button class="btn sec bloque" data-a="perfilDep" style="margin-top:10px">Calcularlo con mi peso (opcional)</button>'}</div>`;
+  h += `<div class="card"><h2>🍽️ El plato fácil</h2><p class="lead">Una forma sencilla de comer bien sin contar nada:</p>
+    <div class="consejo" style="margin-top:10px"><span class="e">🥗</span><div><b>Medio plato de verdura</b><p>Ensalada, verdura a la plancha, crema, pisto…</p></div></div>
+    <div class="consejo"><span class="e">🍗</span><div><b>Un cuarto de proteína</b><p>Legumbres, huevo, pescado o pollo.</p></div></div>
+    <div class="consejo"><span class="e">🍚</span><div><b>Un cuarto de hidratos</b><p>Arroz, pasta, pan o patata (mejor integrales).</p></div></div></div>`;
+  h += `<div class="card"><h2>🏃‍♀️ Si sales a correr</h2>
+    <div class="consejo" style="margin-top:10px"><span class="e">⏳</span><div><b>Antes</b><p>Si has comido fuerte, deja pasar 2–3 horas. Si tienes hambre justo antes, algo ligero: un plátano, una tostada o un yogur. Para una salida tranquila no hace falta comer nada especial.</p></div></div>
+    <div class="consejo"><span class="e">🥛</span><div><b>Después</b><p>Tu comida normal, o si no toca, algo como un yogur con fruta y avena, un vaso de leche con un plátano o un bocadillo pequeño.</p></div></div></div>`;
+  h += `<div class="card"><h2>📋 Un ejemplo de día</h2><table class="t" style="margin-top:8px">
+    <tr><td><b>Desayuno</b></td><td>Tostada con tomate y aceite + fruta + café con leche</td></tr>
+    <tr><td><b>Media mañana</b></td><td>Yogur o un puñado de frutos secos</td></tr>
+    <tr><td><b>Comida</b></td><td>Lentejas con verduras + ensalada + una naranja</td></tr>
+    <tr><td><b>Merienda</b></td><td>Fruta o un bocadillo pequeño</td></tr>
+    <tr><td><b>Cena</b></td><td>Pescado o tortilla con verdura + yogur</td></tr></table></div>`;
+  h += CONSEJOS_DEPORTE.filter(c => ['💧','😴','👟'].includes(c[0])).map(c => `<div class="consejo"><span class="e">${c[0]}</span><div><b>${c[1]}</b><p>${c[2]}</p></div></div>`).join('');
+  h += `<p class="nota">Son ideas generales para comer variado y con energía, no una dieta. Si tienes cualquier duda de salud, coméntalo con tu médico.</p>`;
   return h;
 }
 function hojaSalida(id) {
   const s = id ? S.deporte.salidas.find(x => x.id === id) : null;
-  const d = s || {f:hoy(), tipo:S.deporte.plan.tipo === '5k' ? 'intervalos' : 'suave', km:'', h:'', m:'', s:'', rpe:4, mol:false, zona:'', nota:''};
+  const d = s || {f:hoy(), tipo:S.deporte.plan.tipo === '5k' ? 'intervalos' : S.deporte.plan.tipo ? 'suave' : 'caminar', km:'', h:'', m:'', s:'', rpe:4, mol:false, zona:'', nota:''};
   const pd = planDep();
-  abreHoja(s ? 'Editar salida' : 'Registrar salida', `
+  abreHoja(s ? 'Editar' : '¿Qué has hecho hoy?', `
     <div class="duo"><label class="campo"><span>Fecha</span><input class="in" type="date" name="f" value="${d.f}"></label><label class="campo"><span>Tipo</span><select class="in" name="tipo">${opts(Object.entries(TIPOS_SALIDA).map(([k, t]) => [k, `${t.e} ${t.n}`]), d.tipo)}</select></label></div>
-    <label class="campo"><span>Distancia (km)</span><input class="in" name="km" type="number" inputmode="decimal" step="0.01" min="0" value="${esc(d.km)}" placeholder="Ej.: 4,5"></label>
-    <label class="campo"><span>Tiempo</span></label><div class="trio" style="margin-top:-6px;margin-bottom:6px"><input class="in" name="h" type="number" inputmode="numeric" min="0" placeholder="h" value="${esc(d.h)}"><input class="in" name="m" type="number" inputmode="numeric" min="0" max="59" placeholder="min" value="${esc(d.m)}"><input class="in" name="s" type="number" inputmode="numeric" min="0" max="59" placeholder="seg" value="${esc(d.s)}"></div>
+    <label class="campo"><span>Distancia en km (si lo sabes)</span><input class="in" name="km" type="number" inputmode="decimal" step="0.01" min="0" value="${esc(d.km)}" placeholder="Ej.: 4,5"></label>
+    <label class="campo"><span>Cuánto tiempo</span></label><div class="trio" style="margin-top:-6px;margin-bottom:6px"><input class="in" name="h" type="number" inputmode="numeric" min="0" placeholder="h" value="${esc(d.h)}"><input class="in" name="m" type="number" inputmode="numeric" min="0" max="59" placeholder="min" value="${esc(d.m)}"><input class="in" name="s" type="number" inputmode="numeric" min="0" max="59" placeholder="seg" value="${esc(d.s)}"></div>
     <p class="peq b" id="sRitmo" style="margin:0 2px 12px;color:var(--p)"></p>
-    <label class="campo"><span>¿Cómo de duro ha sido? <b id="sRpeV">${d.rpe}/10 · ${RPE_TXT[d.rpe]}</b></span><input type="range" name="rpe" min="1" max="10" value="${d.rpe}"></label>
-    <label class="toggle"><input type="checkbox" name="mol" ${d.mol ? 'checked' : ''}><i></i><span>He notado alguna molestia o dolor</span></label>
+    <label class="campo"><span>¿Qué tal te ha resultado? <b id="sRpeV">${d.rpe}/10 · ${CARITAS[d.rpe]} ${RPE_TXT[d.rpe]}</b></span><input type="range" name="rpe" min="1" max="10" value="${d.rpe}"></label>
+    <label class="toggle"><input type="checkbox" name="mol" ${d.mol ? 'checked' : ''}><i></i><span>Me ha molestado algo (rodilla, tobillo…)</span></label>
     <label class="campo ${d.mol ? '' : 'oculto'}" id="sZona"><span>¿Dónde?</span><input class="in" name="zona" value="${esc(d.zona)}" placeholder="Ej.: rodilla derecha, gemelo…"></label>
-    <label class="campo"><span>Notas</span><textarea class="in" name="nota" rows="2" placeholder="Recorrido, sensaciones, tiempo que hacía…">${esc(d.nota)}</textarea></label>
-    ${!s && pd && !pd.fin ? `<label class="toggle"><input type="checkbox" name="cuenta" checked><i></i><span>Cuenta como sesión ${pd.ses} de la semana ${pd.sem} del plan</span></label>` : ''}
+    <label class="campo"><span>Notas</span><textarea class="in" name="nota" rows="2" placeholder="Por dónde fuiste, con quién, cómo te sentiste…">${esc(d.nota)}</textarea></label>
+    ${!s && pd && !pd.fin ? `<label class="toggle"><input type="checkbox" name="cuenta" checked><i></i><span>Cuenta como el día ${pd.ses} de la semana ${pd.sem} del plan</span></label>` : ''}
     <button class="btn bloque" id="sGuarda">Guardar</button>
     ${s ? `<button class="btn peligro bloque" data-a="borraSalida" data-id="${s.id}" style="margin-top:10px">Borrar salida</button>` : ''}`, h => {
     const calc = () => { const f = datosForm(h); const t = segs(f); $('#sRitmo', h).textContent = f.km && t ? `Ritmo ${ritmo(t, +f.km)} min/km · ${num(+f.km / (t / 3600))} km/h` : ''; };
     $$('[name=km],[name=h],[name=m],[name=s]', h).forEach(i => i.addEventListener('input', calc)); calc();
-    $('[name=rpe]', h).addEventListener('input', e => $('#sRpeV', h).textContent = `${e.target.value}/10 · ${RPE_TXT[e.target.value]}`);
+    $('[name=rpe]', h).addEventListener('input', e => $('#sRpeV', h).textContent = `${e.target.value}/10 · ${CARITAS[e.target.value]} ${RPE_TXT[e.target.value]}`);
     $('[name=mol]', h).addEventListener('change', e => $('#sZona', h).classList.toggle('oculto', !e.target.checked));
     $('#sGuarda', h).onclick = () => {
       const f = datosForm(h);
-      if (!f.km && !segs(f)) return toast('Pon al menos la distancia o el tiempo');
+      if (!f.km && !segs(f)) return toast('Pon cuánto tiempo (o la distancia)');
       const obj = s || {id:uid()};
       Object.assign(obj, {f:f.f || hoy(), tipo:f.tipo, km:f.km ? +String(f.km).replace(',', '.') : '', h:f.h, m:f.m, s:f.s, rpe:+f.rpe, mol:f.mol, zona:f.mol ? f.zona : '', nota:f.nota});
       if (!s) S.deporte.salidas.push(obj);
       if (f.cuenta && pd && !pd.fin) S.deporte.plan.hechas[`${pd.sem}-${pd.ses}`] = true;
       guarda(); cierraHoja(); UI.tab = 'deporte'; if (UI.dseg === 'plan' && !f.cuenta) UI.dseg = 'resumen'; render();
-      toast(s ? 'Salida actualizada' : '¡Salida registrada! 💪');
+      toast(s ? 'Cambios guardados' : '¡Apuntado! Bien hecho 💪');
     };
   });
 }
@@ -2145,7 +2144,7 @@ function hojaPerfilDep() {
   const P = S.deporte.perfil;
   abreHoja('Tu perfil', `
     <div class="trio"><label class="campo"><span>Edad</span><input class="in" name="edad" type="number" inputmode="numeric" value="${esc(P.edad)}"></label><label class="campo"><span>Altura (cm)</span><input class="in" name="altura" type="number" inputmode="numeric" value="${esc(P.altura)}"></label><label class="campo"><span>Peso (kg)</span><input class="in" name="peso" type="number" inputmode="decimal" step="0.1" value="${esc(P.peso)}"></label></div>
-    <p class="nota" style="margin-top:0">Solo se guarda en tu móvil. Se usa para calcular referencias de agua, proteína e hidratos.</p>
+    <p class="nota" style="margin-top:0">Es opcional y solo se guarda en tu móvil. Con el peso te calculo cuánta agua te conviene beber.</p>
     <button class="btn bloque" id="pfGuarda">Guardar</button>`, h => {
     $('#pfGuarda', h).onclick = () => { const f = datosForm(h); Object.assign(P, {edad:f.edad, altura:f.altura, peso:f.peso.replace(',', '.')}); guarda(); cierraHoja(); render(); toast('Perfil guardado'); };
   });
@@ -2155,7 +2154,7 @@ function hojaPerfilDep() {
    OBJETIVOS, AJUSTES, AVISOS, COPIA
    ========================================================= */
 function hojaObjetivos() {
-  const SUG = [['Fruta y verdura','🍎','dia',5,'raciones',''],['Beber agua','💧','dia',8,'vasos',''],['Legumbres','🫘','semana',4,'veces','legumbre'],['Pescado','🐟','semana',3,'veces','pescado'],['Salir a correr','🏃‍♀️','semana',3,'salidas','correr'],['Frutos secos','🌰','semana',3,'puñados',''],['Dormir 7–9 horas','😴','dia',1,'noche',''],['Cocinar en casa','👩‍🍳','semana',5,'veces',''],['Fuerza','💪','semana',2,'sesiones',''],['Estirar','🧘‍♀️','dia',1,'vez',''],['10.000 pasos','👟','dia',1,'día','']].filter(x => !S.objetivos.some(o => o.n === x[0]));
+  const SUG = [['Fruta y verdura','🍎','dia',5,'raciones',''],['Beber agua','💧','dia',8,'vasos',''],['Legumbres','🫘','semana',4,'veces','legumbre'],['Pescado','🐟','semana',3,'veces','pescado'],['Moverme (caminar, correr…)','🏃‍♀️','semana',3,'veces','correr'],['Hacer la compra con lista','📝','semana',1,'vez',''],['Frutos secos','🌰','semana',3,'puñados',''],['Dormir 7–9 horas','😴','dia',1,'noche',''],['Cocinar en casa','👩‍🍳','semana',5,'veces',''],['Caminar 30 minutos','🚶‍♀️','dia',1,'vez',''],['Estirar','🧘‍♀️','dia',1,'vez',''],['Acostarme antes de las 12','🌙','dia',1,'noche','']].filter(x => !S.objetivos.some(o => o.n === x[0]));
   abreHoja('Tus objetivos', `
     ${S.objetivos.length ? `<div class="lista" style="margin-bottom:16px">${S.objetivos.map(o => `<div class="item plano"><div class="ico">${o.e}</div><div class="tx"><div class="t1">${esc(o.n)}</div><div class="t2">${o.meta} ${esc(o.u)} ${o.per === 'dia' ? 'al día' : 'a la semana'}${o.auto ? ' · automático' : ''}</div></div><button class="mini" data-a="editaObj" data-id="${o.id}">Editar</button><button class="mini" data-a="borraObj" data-id="${o.id}" aria-label="Borrar">🗑️</button></div>`).join('')}</div>` : ''}
     ${SUG.length ? `<div class="sec-t" style="margin-top:0">Ideas rápidas</div><div class="chips" style="flex-wrap:wrap;margin-bottom:16px">${SUG.map((x, i) => `<button class="chip" data-a="addObjSug" data-j='${esc(JSON.stringify(x))}'>${x[1]} ${esc(x[0])}</button>`).join('')}</div>` : ''}
@@ -2169,7 +2168,7 @@ function hojaEditaObj(id) {
     <div class="emo-pick" id="oEmo">${EMO.map(e => `<button type="button" class="${e === o.e ? 'on' : ''}">${e}</button>`).join('')}</div><input type="hidden" name="e" value="${o.e}">
     <div class="duo"><label class="campo"><span>Meta</span><input class="in" name="meta" type="number" inputmode="numeric" min="1" value="${o.meta}"></label><label class="campo"><span>Unidad</span><input class="in" name="u" value="${esc(o.u)}"></label></div>
     <label class="campo"><span>Cada</span><select class="in" name="per">${opts([['dia','Día'],['semana','Semana']], o.per)}</select></label>
-    <label class="campo"><span>Contar automáticamente</span><select class="in" name="auto">${opts([['','No, lo apunto yo'],['legumbre','Legumbres de mi menú (semanal)'],['pescado','Pescado de mi menú (semanal)'],['verdura','Verdura en mi menú (semanal)'],['correr','Mis salidas de deporte (semanal)']], o.auto)}</select></label>
+    <label class="campo"><span>Contar automáticamente</span><select class="in" name="auto">${opts([['','No, lo apunto yo'],['legumbre','Legumbres de mi menú (semanal)'],['pescado','Pescado de mi menú (semanal)'],['verdura','Verdura en mi menú (semanal)'],['correr','Lo que apunto en Deporte (semanal)']], o.auto)}</select></label>
     <button class="btn bloque" id="oGuarda">Guardar</button>`, h => {
     $('#oEmo', h).onclick = e => { const b = e.target.closest('button'); if (!b) return; $$('#oEmo button', h).forEach(x => x.classList.toggle('on', x === b)); $('[name=e]', h).value = b.textContent; };
     $('#oGuarda', h).onclick = () => {
@@ -2293,11 +2292,11 @@ const esIOS = () => /iphone|ipad|ipod/i.test(navigator.userAgent) || (navigator.
 const estaInstalada = () => matchMedia('(display-mode: standalone)').matches || navigator.standalone === true;
 function bienvenida() {
   abreHoja('Hola 👋', `
-    <p style="margin-top:0;font-size:17px">Este es tu panel para organizar la cocina, la compra, el menú de la semana y el deporte. Todo se guarda solo, en tu móvil.</p>
+    <p style="margin-top:0;font-size:17px">Este es tu panel para hacerte el día a día más fácil: la cocina, la compra, qué comer y moverte un poco. Todo se guarda solo, en tu móvil.</p>
     <div class="consejo"><span class="e">🧊</span><div><b>Tu cocina</b><p>Apunta lo que tienes y cuándo caduca. Te diré qué gastar primero y qué puedes cocinar con ello.</p></div></div>
     <div class="consejo"><span class="e">🛒</span><div><b>Listas</b><p>Compra por supermercado y tareas. Lo que marques como comprado pasa a tu cocina con su fecha.</p></div></div>
-    <div class="consejo"><span class="e">📅</span><div><b>Menú y recetas</b><p>Planifica la semana con criterio de nutricionista, o deja que te la complete según lo que tienes.</p></div></div>
-    <div class="consejo"><span class="e">🏃‍♀️</span><div><b>Deporte</b><p>Registra tus salidas y sigue un plan con consejos de entrenadora.</p></div></div>
+    <div class="consejo"><span class="e">📅</span><div><b>Menú y recetas</b><p>Organiza qué comer cada día para comer variado sin complicarte. Si quieres, te relleno la semana con lo que tienes.</p></div></div>
+    <div class="consejo"><span class="e">🏃‍♀️</span><div><b>Deporte</b><p>Apunta cuándo sales a caminar o a correr y ve cogiendo rutina, a tu ritmo.</p></div></div>
     ${!estaInstalada() ? `<div class="consejo aviso"><span class="e">📲</span><div><b>Primero, instálala</b><p>${esIOS() ? 'En Safari: botón <b>Compartir</b> → <b>Añadir a pantalla de inicio</b>. Luego ábrela siempre desde el icono (si no, el iPhone guarda los datos aparte).' : 'Menú del navegador → <b>Instalar aplicación</b>.'}</p></div></div>` : ''}
     <label class="campo" style="margin-top:12px"><span>¿Cómo quieres que te llame?</span><input class="in" id="bNom" value="${esc(S.nombre)}"></label>
     <button class="btn bloque" id="bOk">Empezar</button>`, h => {
