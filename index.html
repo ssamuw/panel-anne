@@ -257,6 +257,19 @@ details.plegable .cuerpo{margin-top:10px;font-size:15px}
 .ses.on{background:var(--ps);color:var(--p)}
 @media (min-width:600px){ main{padding-left:24px;padding-right:24px} }
 
+/* Escáner y datos del producto */
+.escaner{position:fixed;inset:0;z-index:300;background:#0b0d0c;color:#fff;display:flex;flex-direction:column;padding-top:var(--sat);padding-bottom:var(--sab);overflow-y:auto}
+.esc-cab{display:flex;align-items:center;gap:10px;padding:14px 18px}
+.esc-cab b{flex:1;font-size:18px}
+.escaner .cerrar{background:rgba(255,255,255,.15);color:#fff}
+#escVideo{width:100%;min-height:240px;background:#000}
+#escVideo video{width:100%!important;height:auto!important;display:block}
+.esc-txt{text-align:center;opacity:.85;padding:14px 18px;font-size:15px;margin:0}
+.nutri{display:flex;flex-wrap:wrap;gap:6px}
+.nutri .chip{box-shadow:none;background:var(--card2);font-size:13px;padding:6px 10px}
+.ns{display:inline-block;color:#fff;border-radius:5px;padding:0 6px;margin-left:2px}
+.ns-a{background:#038141}.ns-b{background:#85bb2f}.ns-c{background:#e5b400}.ns-d{background:#ee8100}.ns-e{background:#e63e11}
+
 </style>
 </head>
 <body>
@@ -984,7 +997,7 @@ const CONSEJOS_DEPORTE = [
    Todo se guarda en el propio móvil (localStorage + IndexedDB
    para las fotos). No se envía nada a ningún servidor.
    ========================================================= */
-const VERSION = '1.0.2';
+const VERSION = '1.1.0';
 const CLAVE = 'ani.datos.v1';
 
 /* ---------- Utilidades ---------- */
@@ -1025,7 +1038,7 @@ function estadoInicial() {
   return {
     v:1, creado:hoy(), nombre:'Anne',
     despensa:[], compra:[], tareas:[], plan:{}, recetas:[], objetivos:objetivosIniciales(), registros:{},
-    historial:[], frecuentes:{},
+    historial:[], frecuentes:{}, codigos:{},
     deporte:{perfil:{edad:21, altura:'', peso:'', sexo:'mujer'}, salidas:[], plan:{tipo:'', hechas:{}}},
     ajustes:{tema:'auto', color:'#2f8f6b', supers:SUPERS_BASE.map(s => ({...s})), superDef:'mercadona', catsExtra:[], avisoDias:1, avisoHora:'10:00', bienvenida:false, ocultaInstalar:false}
   };
@@ -1425,6 +1438,202 @@ async function descarga(texto, nombre, tipo, compartir) {
   setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 4000);
 }
 
+/* ---------- Escáner de código de barras, Open Food Facts y lectura de fechas ----------
+   Las librerías se cargan solo cuando se usan (hace falta internet).
+   A Open Food Facts solo se envía el número del código de barras. */
+const LIBS = {
+  codigo:'https://cdn.jsdelivr.net/npm/html5-qrcode@2.3.8/html5-qrcode.min.js',
+  texto:'https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1/dist/tesseract.min.js'
+};
+const LIBS_CARGANDO = {};
+function cargaScript(url) {
+  if (LIBS_CARGANDO[url]) return LIBS_CARGANDO[url];
+  return LIBS_CARGANDO[url] = new Promise((res, rej) => {
+    const s = document.createElement('script');
+    s.src = url; s.async = true;
+    s.onload = res;
+    s.onerror = () => { delete LIBS_CARGANDO[url]; s.remove(); rej(new Error('sin conexión')); };
+    document.head.appendChild(s);
+  });
+}
+function escanearCodigo() {
+  return new Promise(async resolve => {
+    try { await cargaScript(LIBS.codigo); }
+    catch (e) { toast('Para escanear hace falta internet'); return resolve(null); }
+    const ov = document.createElement('div');
+    ov.className = 'escaner';
+    ov.innerHTML = `<div class="esc-cab"><b>Apunta al código de barras</b><button class="cerrar" id="escX" aria-label="Cerrar">✕</button></div>
+      <div id="escVideo"></div>
+      <p class="esc-txt" id="escTxt">Acércalo hasta que se vea nítido, con buena luz.</p>
+      <div style="padding:0 18px"><button class="btn gris bloque" id="escFoto">📷 Mejor, hacer una foto del código</button></div>
+      <input type="file" accept="image/*" id="escIn" hidden>`;
+    document.body.appendChild(ov);
+    const F = window.Html5QrcodeSupportedFormats || {};
+    const formatos = ['EAN_13','EAN_8','UPC_A','UPC_E','CODE_128'].map(k => F[k]).filter(v => v !== undefined);
+    const lector = new Html5Qrcode('escVideo', {formatsToSupport:formatos, verbose:false});
+    let hecho = false;
+    const fin = async cod => {
+      if (hecho) return; hecho = true;
+      try { if (lector.isScanning) await lector.stop(); } catch (e) {}
+      try { lector.clear(); } catch (e) {}
+      ov.remove(); resolve(cod);
+    };
+    lector.start({facingMode:'environment'}, {fps:10, qrbox:(w, h) => ({width:Math.round(Math.min(w * 0.85, 330)), height:Math.round(Math.min(h * 0.45, 170))})}, txt => fin(txt), () => {})
+      .catch(() => { $('#escTxt', ov).textContent = 'No puedo usar la cámara en directo. Haz una foto del código de barras.'; });
+    $('#escX', ov).onclick = () => fin(null);
+    $('#escFoto', ov).onclick = () => $('#escIn', ov).click();
+    $('#escIn', ov).onchange = async e => {
+      const f = e.target.files[0]; if (!f) return;
+      try { if (lector.isScanning) await lector.stop(); } catch (err) {}
+      try { const r = await lector.scanFile(f, false); fin(r); }
+      catch (err) { $('#escTxt', ov).textContent = 'No he encontrado el código en la foto. Prueba más cerca, recto y con luz.'; }
+    };
+  });
+}
+const CAT_OFF = [
+  [/canned-(fish|tuna|sardine|mackerel|seafood|mussel)|tunas-in|sardines-in/, 'cns'],
+  [/eggs\b|:eggs$/, 'hue'],
+  [/frozen/, 'con'],
+  [/beverages|waters|juices|sodas|coffees|teas|wines|beers|plant-based-milk|milk-substitute/, 'beb'],
+  [/cheeses|yogurts|dairies|milks|fermented-milk|butters|creams|dairy-desserts/, 'lac'],
+  [/legumes|pulses|chickpeas|lentils|beans|tofu|hummus/, 'leg'],
+  [/hams|sausages|charcuteries|salamis|chorizo|cured-meats|prepared-meats/, 'cha'],
+  [/fishes|seafood|fish/, 'pes'],
+  [/meats|poultries|chicken|beef|pork|turkey/, 'car'],
+  [/biscuits|chocolates|candies|confectioneries|chips|crisps|cakes|sweet-spreads|sweet-snacks|ice-creams/, 'dul'],
+  [/nuts|seeds|dried-fruits/, 'fse'],
+  [/olive-oils|vegetable-oils|vinegars|sauces|honeys|jams|sugars|spreads|mayonnaises|ketchup/, 'ace'],
+  [/spices|condiments|salts|herbs/, 'esp'],
+  [/canned|preserves/, 'cns'],
+  [/meals|pizzas|soups|prepared/, 'pre'],
+  [/breads|pastas|cereals|rices|flours|breakfast|crackers/, 'cer'],
+  [/fruits/, 'fru'],
+  [/vegetables/, 'ver']
+];
+const DIAS_CAT = {lac:21, car:3, pes:2, cha:21, hue:28, leg:365, cer:180, cns:730, beb:180, dul:180, fse:180, ace:365, esp:365, con:180, pre:5, fru:7, ver:7, otr:30};
+const UBIC_CAT = {lac:'nevera', car:'nevera', pes:'nevera', cha:'nevera', hue:'nevera', pre:'nevera', con:'congelador'};
+function catalogoEnTexto(t) {
+  let mejor = null;
+  for (const c of CAT_IDX) {
+    if (NO_COMIDA.includes(c.c)) continue;
+    const base = c.k.replace(/ \(.*$/, '');
+    if (claveCoincide(base, t) && (!mejor || base.length > mejor.k.replace(/ \(.*$/, '').length)) mejor = c;
+  }
+  return mejor;
+}
+async function buscaCodigo(cod) {
+  const guardado = (S.codigos || {})[cod];
+  if (guardado) return {...guardado, cod, local:true};
+  const r = await fetch(`https://world.openfoodfacts.org/api/v2/product/${encodeURIComponent(cod)}.json?lc=es&fields=product_name,product_name_es,generic_name_es,brands,categories_tags,nutriments,nutriscore_grade,quantity`);
+  if (!r.ok) throw new Error('red');
+  const d = await r.json();
+  if (d.status !== 1 || !d.product) return null;
+  const p = d.product;
+  const nombre = (p.product_name_es || p.product_name || p.generic_name_es || '').trim();
+  const tags = (p.categories_tags || []).join(' ');
+  const catTag = (CAT_OFF.find(([re]) => re.test(tags)) || [])[1];
+  let cat0 = catalogoEnTexto(nombre);
+  if (cat0 && catTag && catTag !== cat0.c) cat0 = null;
+  const c = cat0 ? cat0.c : (catTag || 'otr');
+  const n = p.nutriments || {};
+  const nut = {};
+  if (n.proteins_100g != null) nut.prot = +n.proteins_100g;
+  if (n['energy-kcal_100g'] != null) nut.kcal = Math.round(+n['energy-kcal_100g']);
+  if (n.sugars_100g != null) nut.azuc = +n.sugars_100g;
+  if (p.nutriscore_grade && /^[a-e]$/.test(p.nutriscore_grade)) nut.ns = p.nutriscore_grade;
+  let cant = 1, un = 'ud';
+  const q = /^\s*(\d+(?:[.,]\d+)?)\s*(kg|g|ml|cl|l)\b/i.exec(p.quantity || '');
+  if (q) { cant = +q[1].replace(',', '.'); un = q[2].toLowerCase(); if (un === 'cl') { cant *= 10; un = 'ml'; } if (un === 'l') un = 'L'; }
+  return {
+    cod, n:cap(nombre || (cat0 ? cat0.n : 'Producto')), marca:(p.brands || '').split(',')[0].trim(),
+    e:cat0 ? cat0.e : catE(c), c, u:cat0 ? cat0.u : (UBIC_CAT[c] || 'despensa'), d:cat0 ? cat0.d : (DIAS_CAT[c] || 30),
+    cant, un, nut:Object.keys(nut).length ? nut : null
+  };
+}
+/* Tipo de alimento, en palabras sencillas */
+function tipoAlimento(it) {
+  const n = norm(it.n);
+  const c = it.c;
+  let t;
+  if (['car','pes','hue','leg'].includes(c) || ((c === 'cns' || c === 'con' || c === 'pre') && RE_PROTE.test(n))) t = '💪 Proteína';
+  else if (c === 'lac') t = '🥛 Lácteo (proteína y calcio)';
+  else if (c === 'cer' || /patata|boniato/.test(n)) t = '🍞 Hidratos (energía)';
+  else if (c === 'fru' || c === 'ver' || (c === 'con' && /verdura|espinaca|judia|brocoli|guisante|menestra|frutos rojos/.test(n)) || (c === 'cns' && /tomate|pimiento|esparrago|alcachofa|maiz|champinon/.test(n))) t = '🥦 Fruta y verdura';
+  else if (c === 'fse' || (c === 'ace' && /aceite/.test(n))) t = '🫒 Grasa buena';
+  else if (c === 'dul') t = '🍫 Capricho (de vez en cuando)';
+  else if (c === 'cha') t = '🥓 Embutido (mejor con moderación)';
+  else if (c === 'beb') t = '💧 Bebida';
+  else if (c === 'pre') t = '🍱 Plato preparado';
+  else if (c === 'esp' || c === 'ace') t = '🧂 Para cocinar';
+  else return '';
+  if (it.nut && it.nut.prot >= 10 && !t.startsWith('💪')) t += ' · con bastante proteína';
+  return t;
+}
+function bloqueNutri(it) {
+  const tipo = tipoAlimento(it);
+  const nu = it.nut;
+  if (!tipo && !nu) return '';
+  let h = `<div class="nutri">`;
+  if (tipo) h += `<span class="chip">${tipo}</span>`;
+  if (nu) {
+    if (nu.prot != null) h += `<span class="chip">💪 ${num(nu.prot)} g proteína</span>`;
+    if (nu.kcal != null) h += `<span class="chip">🔥 ${nu.kcal} kcal</span>`;
+    if (nu.azuc != null) h += `<span class="chip">🍬 ${num(nu.azuc)} g azúcar</span>`;
+    if (nu.ns) h += `<span class="chip">Nutri-Score <b class="ns ns-${nu.ns}">${nu.ns.toUpperCase()}</b></span>`;
+  }
+  h += `</div>${nu ? '<p class="nota" style="margin-top:4px">Por cada 100 g, según Open Food Facts.</p>' : ''}`;
+  return h;
+}
+/* Lectura de la fecha de una foto (reconocimiento de texto en el propio móvil) */
+let lectorTexto = null;
+async function preparaFotoFecha(file) {
+  const url = URL.createObjectURL(file);
+  const img = await new Promise((res, rej) => { const i = new Image(); i.onload = () => res(i); i.onerror = rej; i.src = url; });
+  const k = Math.min(2.5, 1800 / Math.max(img.naturalWidth, img.naturalHeight));
+  const c = document.createElement('canvas');
+  c.width = Math.round(img.naturalWidth * k); c.height = Math.round(img.naturalHeight * k);
+  const g = c.getContext('2d');
+  g.filter = 'grayscale(1) contrast(1.6)';
+  g.drawImage(img, 0, 0, c.width, c.height);
+  URL.revokeObjectURL(url);
+  return c;
+}
+const MES_TXT = {ENE:1, JAN:1, FEB:2, MAR:3, ABR:4, APR:4, MAY:5, JUN:6, JUL:7, AGO:8, AUG:8, SEP:9, SET:9, OCT:10, NOV:11, DIC:12, DEC:12};
+function fechasEnTexto(txt) {
+  let t = txt.toUpperCase();
+  for (let i = 0; i < 2; i++) t = t.replace(/(\d)O/g, '$10').replace(/O(\d)/g, '0$1').replace(/(\d)[IL|](\d)/g, '$11$2');
+  const out = [];
+  const anio = y => { y = +y; return y < 100 ? 2000 + y : y; };
+  const vale = (y, m, d) => {
+    if (m < 1 || m > 12 || d < 1 || d > 31) return;
+    const f = new Date(y, m - 1, d);
+    if (f.getMonth() !== m - 1) return;
+    const s = iso(f), dif = difDias(s);
+    if (dif >= -60 && dif <= 365 * 6) out.push(s);
+  };
+  for (const m of t.matchAll(/(\d{1,2})\s*[\/.\-]\s*(\d{1,2})\s*[\/.\-]\s*(\d{4}|\d{2})(?!\d)/g)) vale(anio(m[3]), +m[2], +m[1]);
+  for (const m of t.matchAll(/(\d{1,2})\s*[\/.\- ]?\s*(ENE|JAN|FEB|MAR|ABR|APR|MAY|JUN|JUL|AGO|AUG|SEP|SET|OCT|NOV|DIC|DEC)[A-Z]*\.?\s*[\/.\- ]?\s*(\d{4}|\d{2})(?!\d)/g)) vale(anio(m[3]), MES_TXT[m[2]], +m[1]);
+  if (!out.length) {
+    for (const m of t.matchAll(/(^|[^\d\/.\-])(\d{1,2})\s*[\/.\-]\s*(\d{4})(?!\d)/g)) { const y = +m[3], mm = +m[2]; if (mm >= 1 && mm <= 12) vale(y, mm, new Date(y, mm, 0).getDate()); }
+    for (const m of t.matchAll(/(ENE|JAN|FEB|MAR|ABR|APR|MAY|JUN|JUL|AGO|AUG|SEP|SET|OCT|NOV|DIC|DEC)[A-Z]*\.?\s*[\/.\- ]?\s*(\d{4})(?!\d)/g)) { const y = +m[2], mm = MES_TXT[m[1]]; vale(y, mm, new Date(y, mm, 0).getDate()); }
+  }
+  return [...new Set(out)].sort();
+}
+async function leeFechaDeFoto(file) {
+  await cargaScript(LIBS.texto);
+  if (!lectorTexto) {
+    lectorTexto = await Tesseract.createWorker('eng');
+    await lectorTexto.setParameters({tessedit_char_whitelist:'0123456789/.-: ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz'});
+  }
+  const lienzo = await preparaFotoFecha(file);
+  const {data} = await lectorTexto.recognize(lienzo);
+  const texto = data.text || '';
+  const fechas = fechasEnTexto(texto);
+  const T = norm(texto);
+  const tipo = /preferente|best before|\bpref|\bcp\b|\bcpa\b/.test(T) ? 'pref' : /caducidad|\bcad\b|\bcons\b|use by/.test(T) ? 'cad' : '';
+  return {fecha:fechas.length ? fechas[fechas.length - 1] : '', tipo, texto};
+}
+
 /* =========================================================
    ICONOS DE LAS PESTAÑAS
    ========================================================= */
@@ -1608,9 +1817,11 @@ function hojaProducto(id, preset) {
   const it = id ? S.despensa.find(x => x.id === id) : null;
   const d = it ? {...it} : {n:'', e:'', c:'otr', cant:1, un:'ud', u:'nevera', cad:'', tf:'pref', ab:false, nota:'', ...(preset || {})};
   let fotoNueva = null, quitaFoto = false, fechaTocada = !!(it && it.cad) || !!(preset && preset.cad);
+  let extra = {nut:d.nut || null, marca:d.marca || '', cod:d.cod || ''};
   const base0 = buscaCatalogo(d.n);
   const sug = diasSugeridos(d.c, d.u, base0);
   const cuerpo = `
+    ${it ? '' : `<button type="button" class="btn sec bloque" id="pScan" style="margin-bottom:6px">▥ Escanear código de barras</button><p class="nota" style="margin:0 0 14px;text-align:center">Para productos envasados: relleno nombre, tipo y proteína. Para lo fresco, escríbelo abajo.</p>`}
     <div class="fila" style="align-items:flex-end;margin-bottom:12px">
       <label class="campo" style="width:64px;margin:0"><span>Icono</span><input class="in" name="e" value="${esc(d.e)}" maxlength="4" style="text-align:center;font-size:22px;padding:8px"></label>
       <label class="campo auto" style="flex:1;margin:0"><span>Producto</span><input class="in" name="n" id="pNom" value="${esc(d.n)}" placeholder="Ej.: yogur natural" enterkeyhint="next"></label>
@@ -1618,6 +1829,7 @@ function hojaProducto(id, preset) {
     <div class="duo"><label class="campo"><span>Cantidad</span><input class="in" name="cant" type="number" inputmode="decimal" step="any" min="0" value="${esc(d.cant)}"></label>
       <label class="campo"><span>Unidad</span><select class="in" name="un">${opts(UNIDADES.map(u => [u, u]), d.un)}</select></label></div>
     <label class="campo"><span>Categoría</span><select class="in" name="c" id="pCat">${optsCats(d.c)}</select></label>
+    <div id="pNut" style="margin:-4px 0 12px">${bloqueNutri(d)}</div>
     <label class="campo"><span>Dónde está</span></label>
     <div class="seg" id="pUbi" style="margin-top:-6px">${Object.entries(UBIC).map(([k, u]) => `<button type="button" data-u="${k}" class="${d.u === k ? 'on' : ''}">${u.e} ${u.n}</button>`).join('')}</div>
     <input type="hidden" name="u" value="${d.u}">
@@ -1626,6 +1838,7 @@ function hojaProducto(id, preset) {
       <button type="button" data-d="sug" id="pSug" class="${sug ? '' : 'oculto'}">✨ Orientativa: ${sug} d</button>
       <button type="button" data-d="3">+3 días</button><button type="button" data-d="7">+1 semana</button><button type="button" data-d="30">+1 mes</button><button type="button" data-d="90">+3 meses</button><button type="button" data-d="">Sin fecha</button>
     </div>
+    <button type="button" class="btn gris chico" id="pFechaFoto" style="margin:-4px 0 14px">📅 Leer la fecha con una foto</button><input type="file" accept="image/*" id="pFechaIn" hidden>
     <label class="campo"><span>Tipo de fecha</span><select class="in" name="tf" id="pTf">${opts([['cad','Caducidad · no comer después'],['pref','Consumo preferente · después pierde calidad']], d.tf)}</select></label>
     <label class="toggle"><input type="checkbox" name="ab" id="pAb" ${d.ab ? 'checked' : ''}><i></i><span>Está abierto <span class="mu peq">(acorta la fecha)</span></span></label>
     <div id="pFotoZona">${(it && it.foto) ? `<img class="foto-prev" data-foto="${esc(it.foto)}" alt="">` : ''}</div>
@@ -1648,6 +1861,7 @@ function hojaProducto(id, preset) {
     };
     autocompleta(nom, c => {
       base = c;
+      setTimeout(refrescaNut, 0);
       $('[name=e]', h).value = c.e; cat.value = c.c;
       ubiIn.value = c.u; $$('#pUbi button', h).forEach(b => b.classList.toggle('on', b.dataset.u === c.u));
       tf.value = c.d ? tipoFechaDefecto(c.c, c.d) : 'pref';
@@ -1655,7 +1869,43 @@ function hojaProducto(id, preset) {
       if (NO_COMIDA.includes(c.c)) { ubiIn.value = 'despensa'; }
     });
     nom.addEventListener('change', () => { if (!base || norm(base.n) !== norm(nom.value)) { const g = adivina(nom.value); if (g) { base = g; if (!$('[name=e]', h).value) $('[name=e]', h).value = g.e; cat.value = g.c; refrescaSug(); } } });
-    cat.addEventListener('change', refrescaSug);
+    const refrescaNut = () => { $('#pNut', h).innerHTML = bloqueNutri({n:nom.value, c:cat.value, nut:extra.nut}); };
+    cat.addEventListener('change', () => { refrescaSug(); refrescaNut(); });
+    nom.addEventListener('change', refrescaNut);
+    const sc = $('#pScan', h);
+    if (sc) sc.onclick = async () => {
+      const cod = await escanearCodigo();
+      if (!cod) return;
+      toast('Buscando el producto…');
+      let p = null;
+      try { p = await buscaCodigo(cod); }
+      catch (e) { extra.cod = cod; toast('No he podido buscarlo (¿sin internet?). Escríbelo tú y lo recordaré.'); return; }
+      if (!p) { extra.cod = cod; toast('No lo encuentro: escríbelo tú y la próxima vez lo reconoceré.'); nom.focus(); return; }
+      base = {n:p.n, e:p.e, c:p.c, u:p.u, d:p.d};
+      extra = {nut:p.nut, marca:p.marca, cod};
+      nom.value = p.n; $('[name=e]', h).value = p.e; cat.value = p.c;
+      ubiIn.value = p.u; $$('#pUbi button', h).forEach(b => b.classList.toggle('on', b.dataset.u === p.u));
+      if (p.cant) { $('[name=cant]', h).value = p.cant; $('[name=un]', h).value = p.un; }
+      if (p.marca && !$('[name=nota]', h).value) $('[name=nota]', h).value = p.marca;
+      tf.value = tipoFechaDefecto(p.c, p.d);
+      refrescaSug(); refrescaNut();
+      toast(`✓ ${p.n}${p.local ? '' : ''}. Ahora revisa la fecha del envase.`);
+    };
+    $('#pFechaFoto', h).onclick = () => $('#pFechaIn', h).click();
+    $('#pFechaIn', h).onchange = async e => {
+      const f = e.target.files[0]; if (!f) return;
+      e.target.value = '';
+      const bt = $('#pFechaFoto', h); bt.disabled = true; bt.textContent = '⏳ Leyendo la fecha…';
+      try {
+        const r = await leeFechaDeFoto(f);
+        if (r.fecha) {
+          cad.value = r.fecha; fechaTocada = true;
+          if (r.tipo) tf.value = r.tipo;
+          toast(`He leído: ${deISO(r.fecha).toLocaleDateString('es-ES')}. Compruébala 👀`);
+        } else toast('No he sabido leer la fecha. Escríbela tú 🙂');
+      } catch (err) { toast('No he podido leer la foto (hace falta internet la primera vez).'); }
+      bt.disabled = false; bt.textContent = '📅 Leer la fecha con una foto';
+    };
     $('#pUbi', h).addEventListener('click', e => {
       const b = e.target.closest('button'); if (!b) return;
       ubiIn.value = b.dataset.u; $$('#pUbi button', h).forEach(x => x.classList.toggle('on', x === b));
@@ -1687,6 +1937,8 @@ function hojaProducto(id, preset) {
       const g = base || adivina(f.n);
       const obj = it || {id:uid(), alta:hoy()};
       Object.assign(obj, {n:cap(f.n), e:f.e || (g && g.e) || catE(f.c), c:f.c, cant:f.cant === '' ? 1 : +f.cant, un:f.un, u:f.u, cad:f.cad, tf:f.tf, ab:f.ab, nota:f.nota});
+      if (extra.nut) obj.nut = extra.nut; if (extra.marca) obj.marca = extra.marca; if (extra.cod) obj.cod = extra.cod;
+      if (extra.cod) { S.codigos = S.codigos || {}; S.codigos[extra.cod] = {n:obj.n, e:obj.e, c:obj.c, u:obj.u, d:(g && g.d) || DIAS_CAT[obj.c] || 30, cant:obj.cant, un:obj.un, marca:extra.marca, nut:extra.nut}; }
       if (fotoNueva) {
         const fid = 'f' + uid();
         try { await FOTOS.put(fid, fotoNueva); obj.foto = fid; }
@@ -1695,12 +1947,11 @@ function hojaProducto(id, preset) {
       if (!it) S.despensa.push(obj);
       apunta(obj);
       guarda(); invalida();
-      if (otro) { toast(`✓ ${obj.n} guardado`); render(); hojaProducto(); setTimeout(() => $('#pNom') && $('#pNom').focus(), 300); }
+      if (otro) { toast(`✓ ${obj.n} guardado`); render(); hojaProducto(); }
       else { cierraHoja(); render(); toast(it ? 'Cambios guardados' : `✓ ${obj.n} en tu ${UBIC[obj.u].n.toLowerCase()}`); }
     };
     $('#pGuarda', h).onclick = () => guardaYa(false);
     const o = $('#pOtro', h); if (o) o.onclick = () => guardaYa(true);
-    if (!it && !preset) setTimeout(() => nom.focus(), 320);
   });
 }
 function apunta(o) {
