@@ -7,13 +7,13 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
-<meta name="apple-mobile-web-app-title" content="Ani">
+<meta name="apple-mobile-web-app-title" content="Anne">
 <meta name="format-detection" content="telephone=no">
 <meta name="robots" content="noindex, nofollow">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 <link rel="icon" type="image/png" href="icons/icon-192.png">
-<title>Ani</title>
+<title>Anne</title>
 <style>
 :root{
   --bg:#f6f3ee; --bg2:#efeae2; --card:#ffffff; --card2:#faf8f5; --tx:#1d2120; --mu:#6b716e; --li:#e7e2da;
@@ -260,7 +260,7 @@ details.plegable .cuerpo{margin-top:10px;font-size:15px}
 </style>
 </head>
 <body>
-<header class="top"><h1 id="titulo">Ani</h1><button class="icobtn" id="btnAjustes" aria-label="Ajustes">⚙️</button></header>
+<header class="top"><h1 id="titulo">Anne</h1><button class="icobtn" id="btnAjustes" aria-label="Ajustes">⚙️</button></header>
 <main id="vista"></main>
 <button class="fab oculto" id="fab"></button>
 <nav class="tabs" id="tabs"></nav>
@@ -983,7 +983,7 @@ const CONSEJOS_DEPORTE = [
    Todo se guarda en el propio móvil (localStorage + IndexedDB
    para las fotos). No se envía nada a ningún servidor.
    ========================================================= */
-const VERSION = '1.0.0';
+const VERSION = '1.0.1';
 const CLAVE = 'ani.datos.v1';
 
 /* ---------- Utilidades ---------- */
@@ -2201,7 +2201,7 @@ function hojaAjustes() {
       <p class="nota">${S.despensa.length} productos · ${S.compra.length} en la lista · ${S.tareas.length} tareas · ${S.recetas.length} recetas tuyas · ${S.deporte.salidas.length} salidas.</p></div>
     <div class="card"><h2>📲 Instalar y actualizar</h2><p class="lead">En el iPhone: abre la web en <b>Safari</b> → botón <b>Compartir</b> → <b>Añadir a pantalla de inicio</b>. Ábrela siempre desde ese icono.<br><br>Cuando haya una versión nueva, se actualiza sola al abrirla con internet. Tus datos no se tocan.</p></div>
     <div class="card"><h2>⚠️ Zona delicada</h2><button class="btn peligro bloque" data-a="borraTodo" style="margin-top:10px">Borrar todos mis datos</button></div>
-    <p class="nota" style="text-align:center">Panel Ani · versión ${VERSION}<br>Hecho con cariño 💚</p>`, h => {
+    <p class="nota" style="text-align:center">Panel de Anne · versión ${VERSION}<br>Hecho con cariño 💚</p>`, h => {
     $('#aNom', h).addEventListener('change', e => { S.nombre = e.target.value.trim() || 'Anne'; guarda(); render(); });
     $('#aImp', h).onchange = e => importa(e.target.files[0]);
   });
@@ -2221,7 +2221,7 @@ function hojaAvisos() {
       A.avisoDias = +$('#avD', h).value; A.avisoHora = $('#avH', h).value || '10:00'; guarda();
       const ics = creaICS(+$('#avR', h).value);
       if (!ics) return toast('No hay productos con fecha en ese plazo');
-      descarga(ics, 'avisos-caducidad-ani.ics', 'text/calendar', comp);
+      descarga(ics, 'avisos-caducidad-anne.ics', 'text/calendar', comp);
     };
     $('#avDesc', h).onclick = () => hazlo(false);
     $('#avComp', h).onclick = () => hazlo(true);
@@ -2246,7 +2246,7 @@ function creaICS(rango) {
   const pliega = l => { const out = []; let cur = '', bytes = 0; for (const ch of Array.from(l)) { const b = enc.encode(ch).length; if (bytes + b > 72) { out.push(cur); cur = ''; bytes = 1; } cur += ch; bytes += b; } out.push(cur); return out.join('\r\n '); };
   const ahoraMin = new Date(Date.now() + 3 * 60000);
   const ahora = new Date().toISOString().replace(/[-:]/g, '').replace(/\.\d+/, '');
-  const L = ['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Panel Ani//Avisos//ES','CALSCALE:GREGORIAN','METHOD:PUBLISH','X-WR-CALNAME:Panel Ani'];
+  const L = ['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Panel Anne//Avisos//ES','CALSCALE:GREGORIAN','METHOD:PUBLISH','X-WR-CALNAME:Panel de Anne'];
   fechas.forEach(f => {
     const its = grupos[f].sort((a, b) => a.cad.localeCompare(b.cad));
     const d = f.replace(/-/g, '');
@@ -2256,7 +2256,7 @@ function creaICS(rango) {
     const dIni = `${d}T${pad(ini.getHours())}${pad(ini.getMinutes())}00`;
     const dFin = `${fin.getFullYear()}${pad(fin.getMonth() + 1)}${pad(fin.getDate())}T${pad(fin.getHours())}${pad(fin.getMinutes())}00`;
     const titulo = its.length === 1 ? `${its[0].e} Gasta pronto: ${its[0].n}` : `🥄 Gasta pronto: ${its.slice(0, 3).map(i => i.n).join(', ')}${its.length > 3 ? ` y ${its.length - 3} más` : ''}`;
-    const desc = its.map(i => `${i.e} ${i.n} — ${i.tf === 'pref' ? 'consumo preferente' : 'caduca'} el ${fCorta(i.cad)} (${UBIC[i.u] ? UBIC[i.u].n : ''})`).join('\n') + '\n\nAbre el Panel Ani para ver recetas que los aprovechan.';
+    const desc = its.map(i => `${i.e} ${i.n} — ${i.tf === 'pref' ? 'consumo preferente' : 'caduca'} el ${fCorta(i.cad)} (${UBIC[i.u] ? UBIC[i.u].n : ''})`).join('\n') + '\n\nAbre tu panel para ver recetas que los aprovechan.';
     L.push('BEGIN:VEVENT', `UID:ani-${d}-${its.map(i => i.id).join('').slice(0, 40)}@panel-ani`, `DTSTAMP:${ahora}`, `DTSTART:${dIni}`, `DTEND:${dFin}`, pliega(`SUMMARY:${escI(titulo)}`), pliega(`DESCRIPTION:${escI(desc)}`), 'BEGIN:VALARM', 'ACTION:DISPLAY', pliega(`DESCRIPTION:${escI(titulo)}`), 'TRIGGER:PT0M', 'END:VALARM', 'END:VEVENT');
   });
   L.push('END:VCALENDAR');
@@ -2270,7 +2270,7 @@ async function exporta() {
       if (it.foto && !it.foto.startsWith('data:')) { try { const b = await FOTOS.get(it.foto); if (b) copia.fotos[it.foto] = await blobADataURL(b); } catch (e) {} }
     }
   }
-  await descarga(JSON.stringify(copia), `copia-panel-ani-${hoy()}.json`, 'application/json', esIOS());
+  await descarga(JSON.stringify(copia), `copia-panel-anne-${hoy()}.json`, 'application/json', esIOS());
   S.ajustes.ultimaCopia = hoy(); guarda();
 }
 async function importa(file) {
@@ -2283,7 +2283,7 @@ async function importa(file) {
     for (const [id, d] of Object.entries(j.fotos || {})) { try { await FOTOS.put(id, await dataURLABlob(d)); } catch (e) {} }
     localStorage.setItem(CLAVE, JSON.stringify(datos));
     S = carga(); guarda(true); aplicaTema(); cierraHoja(); render(); toast('✓ Copia restaurada');
-  } catch (e) { toast('Ese archivo no parece una copia del Panel Ani'); }
+  } catch (e) { toast('Ese archivo no parece una copia del panel'); }
 }
 
 /* =========================================================

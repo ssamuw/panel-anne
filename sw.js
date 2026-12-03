@@ -1,8 +1,8 @@
-/* Service worker del Panel Ani: permite instalarla y usarla sin conexión.
+/* Service worker del panel de Anne: permite instalarla y usarla sin conexión.
    La página se pide primero a internet (para recibir actualizaciones) y,
-   si no hay conexión, se sirve la copia guardada. Los datos de Ani NO
+   si no hay conexión, se sirve la copia guardada. Los datos de Anne NO
    están aquí: viven en el almacenamiento del navegador y no se tocan. */
-const CACHE = 'ani-1.0.0';
+const CACHE = 'ani-1.0.1';
 const ARCHIVOS = ['./', './index.html', './manifest.webmanifest', './icons/icon-192.png', './icons/icon-512.png', './icons/apple-touch-icon.png'];
 
 self.addEventListener('install', e => {
